@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliações - Cláudio</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      text-align: center;
+      padding: 50px;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+      max-width: 500px;
+      margin: auto;
+    }
+    h1 {
+      color: #333;
+    }
+    p {
+      font-size: 18px;
+      color: #555;
+    }
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .link {
+      margin-top: 20px;
+    }
+    .link a {
+      display: inline-block;
+      text-decoration: none;
+      margin: 10px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #fff;
+      background: #0077ff;
+      transition: 0.3s;
+    }
+    .link a:hover {
+      background: #005ecc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Avaliações</h1>
+    <p id="frase">⭐ "Ótimo atendimento do Cláudio"</p>
+
+    <button onclick="copiarFrase()">📋 Copiar frase</button>
+
+    <div class="link">
+      <a href="https://www.google.com/search?client=ms-android-xiaomi-terr1-rso2&sca_esv=c40527183a0e8a87&sxsrf=AE3TifM5jwTuiX_z5-bo_OhgjbdLqGdyzQ:1758766665420&q=avalia%C3%A7%C3%B5es+sobre+nawaki+sushi+-+ipiranga#ebo=2" target="_blank">
+        Avaliar no Google
+      </a>
+    </div>
+  </div>
+
+  <script>
+    function copiarFrase() {
+      const frase = document.getElementById("frase").innerText.replace("⭐ ", "");
+      
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(frase).then(() => {
+          alert("Frase copiada: " + frase);
+        }).catch(() => fallbackCopy(frase));
+      } else {
+        fallbackCopy(frase);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const input = document.createElement("input");
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand("copy");
+      document.body.removeChild(input);
+      alert("Frase copiada: " + text);
+    }
+  </script>
+</body>
+</html>
